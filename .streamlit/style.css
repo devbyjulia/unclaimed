@@ -1,0 +1,16 @@
+@import url("https://googleapis.com");
+
+[data-testid="stCaptionContainer"] {
+    color: #493F35;
+    opacity: 0.8; /* Overrides Streamlit's default faded caption opacity */
+}
+
+div[class*="st-key-card_"] {
+    background: #FFFCF7;
+}
+
+.card-header {
+    font-size: 2.3rem;
+    font-weight: 600;
+    color: #493f35;
+}

@@ -36,7 +36,8 @@ class MatchStatus(str, Enum):
 class Match:
     scholarship: Scholarship
     status: MatchStatus
-    missing: list[str] = field(default_factory=list)  # StudentProfile field names
+    satisfied: list[str] = field(default_factory=list)
+    missing: list[str] = field(default_factory=list)
 
 
 def _norm(values: list[str]) -> set[str]:
@@ -47,46 +48,72 @@ def check(student: StudentProfile, s: Scholarship) -> Match | None:
     """Return a Match (FULL or PARTIAL), or None if the student is ruled out."""
     e = s.eligibility
     missing: list[str] = []
+    satisfied: list[str] = []
 
     # Required profile fields: always known, so these either pass or exclude.
     if e.education_levels and student.education_level not in e.education_levels:
         return None
+    else:
+        satisfied.append("Education level")
+    
     if e.states and student.state.strip().lower() not in _norm(e.states):
         return None
+    else:
+        satisfied.append("State")
+    
     if e.min_gpa is not None and student.gpa < e.min_gpa:
         return None
+    else:
+        satisfied.append("GPA")
+    
     if e.requires_financial_need and not student.has_financial_need:
         return None
+    else:
+        satisfied.append("Financial need")
 
     # Optional profile fields. Unknown means partial, not excluded.
     if e.class_standing:
         if student.class_standing is None:
-            missing.append("class_standing")
+            missing.append("Class standing")
         elif student.class_standing not in e.class_standing:
             return None
+        else:
+            satisfied.append("Class standing")
+    
     if e.institutions:
         if student.institution is None:
-            missing.append("institution")
+            missing.append("Institution")
         elif student.institution.strip().lower() not in _norm(e.institutions):
             return None
+        else:
+            satisfied.append("Institution")
+
     if e.min_credits is not None:
         if student.credits_per_term is None:
-            missing.append("credits_per_term")
+            missing.append("Credits per term")
         elif student.credits_per_term < e.min_credits:
             return None
+        else:
+            satisfied.append("Credits per term")
+
     if e.fields_of_study:
         if not student.fields_of_study:
-            missing.append("fields_of_study")
+            missing.append("Field(s) of study")
         elif not _norm(e.fields_of_study) & _norm(student.fields_of_study):
             return None
+        else:
+            satisfied.append("Field(s) of study")
+
 
     # FAFSA never excludes: a student who hasn't filed can still file.
     # Unanswered (None) or not yet filed (False) both leave it PARTIAL.
     if e.requires_fafsa and student.completed_fafsa is not True:
-        missing.append("completed_fafsa")
+        missing.append("Completed FAFSA")
+    else:
+        satisfied.append("Completed FAFSA")
 
     status = MatchStatus.PARTIAL if missing else MatchStatus.FULL
-    return Match(s, status, missing)
+    return Match(s, status, satisfied, missing)
 
 
 def is_open(s: Scholarship, today: date) -> bool:
