@@ -16,7 +16,7 @@
     "eligibility": {
       "education_levels": ["high school"],
       "class_standing": ["senior"],
-      "states": [],
+      "states": ["FL"],
       "institutions": ["Palm Beach State College"],
       "min_gpa": 3.5,
       "min_credits": 12,
@@ -31,7 +31,7 @@
         "Cannot be combined with other Honors College scholarships."
       ]
     },
-    "tags": ["school-specific", "no-essay"]
+    "tags": ["school-specific", "portal"]
   },
   {
     "name": "Lynn University Grant",
@@ -49,7 +49,7 @@
     "eligibility": {
       "education_levels": ["undergraduate"],
       "class_standing": ["junior", "senior"],
-      "states": [],
+      "states": ["FL"],
       "institutions": ["Lynn University"],
       "min_gpa": null,
       "min_credits": 12,
@@ -61,7 +61,7 @@
         "Not available to international students."
       ]
     },
-    "tags": ["school-specific", "no-essay"]
+    "tags": ["school-specific"]
   },
   {
     "name": "Kevin and Michelle Clark Scholarship",
@@ -77,7 +77,7 @@
     "eligibility": {
       "education_levels": ["undergraduate"],
       "class_standing": ["freshman"],
-      "states": [],
+      "states": ["FL"],
       "institutions": ["Florida Atlantic University"],
       "min_gpa": 2.0,
       "min_credits": 12,
@@ -90,7 +90,7 @@
         "First-generation college student."
       ]
     },
-    "tags": ["school-specific", "first-generation", "amount-varies", "portal"]
+    "tags": ["school-specific", "first-generation", "amount varies", "portal"]
   },
   {
     "name": "Student Success Grant",
@@ -106,7 +106,7 @@
     "eligibility": {
       "education_levels": ["undergraduate", "graduate"],
       "class_standing": [],
-      "states": [],
+      "states": ["FL"],
       "institutions": ["South University"],
       "min_gpa": null,
       "min_credits": 4,
@@ -121,6 +121,6 @@
         "See the Student Success Grant Memorandum of Understanding for full conditions."
       ]
     },
-    "tags": ["school-specific", "amount-varies", "niche"]
+    "tags": ["school-specific", "amount varies", "niche"]
   }
 ]

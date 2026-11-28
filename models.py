@@ -38,10 +38,10 @@ class Tag(str, Enum):
 
     SCHOOL_SPECIFIC = "school-specific"
     LOCAL = "local"
-    NO_ESSAY = "no-essay"
+    NO_ESSAY = "no essay"
     ROLLING = "rolling"
     FIRST_GENERATION = "first-generation"
-    AMOUNT_VARIES = "amount-varies"
+    AMOUNT_VARIES = "amount varies"
     NICHE = "niche"
     PORTAL = "portal"
 
