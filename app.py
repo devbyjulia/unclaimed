@@ -57,7 +57,7 @@ This demo includes configurable student profiles for testing.")
 
 st.header(":color[:material/all_match:]{foreground='#A3AD96'} Matches")
 st.caption("Local awards you match today.")
-if not matches:
+if not any(m.status.value == "full" for m in matches):
     st.write("No matches found.")
 else:
     for idx, m in enumerate(matches):
