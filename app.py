@@ -112,7 +112,8 @@ else:
                                \n:material/label: {tags}")
 
                 with p_award_col:
-                    st.metric("Award", f"${m.scholarship.amount}")
+                    amount = (f"${m.scholarship.amount}") if m.scholarship.amount is not None else "Varies"
+                    st.metric("Award", amount)
 
                 st.write(f"{m.scholarship.description}")
 
