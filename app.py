@@ -1,9 +1,14 @@
 import streamlit as st
+from pydantic import ValidationError
 
 from loader import SCHOLARSHIPS_FILE, load_profiles, load_scholarships
 from matching import find_matches
 from filters import Filters, apply_filters
-from models import LocationScope, Scholarship, Tag
+from models import ClassStanding, EducationLevel, LocationScope, Scholarship, Tag
+from profile_editor import (
+    WIDGET_KEYS, field_options, from_widget_values, institution_options,
+    location_options, to_widget_values,
+)
 
 
 def styled_container(scholarship_id):
@@ -28,40 +33,83 @@ with open(".streamlit/style.css") as f:
     st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
 
 
+scholarships = get_scholarships(SCHOLARSHIPS_FILE.stat().st_mtime_ns)
+
+
 # ===== Sidebar =====
-# Load profiles in the sidebar
+# Edits apply only when "Apply changes" is pressed, and live only in this
+# browser session (st.session_state); profiles.json is never written.
 sidebar_header = st.sidebar.header(":color[:material/person:]{foreground='#BB896D'} Demo Profiles")
 
 profiles = load_profiles()
-profile_names = [p.name for p in profiles]
+saved_profiles = {p.name: p for p in profiles}
 
-current_name = st.sidebar.selectbox("Select Profile", profile_names)
-current_profile = next((d for d in profiles if d.name == current_name), None)
 
-with st.sidebar.container(border=True):
-    education_level = st.text_input("Education Level", value=current_profile.education_level.value,
-                                    help="high school, undergraduate, graduate")
-    class_standing = st.text_input("Class Standing", value=(current_profile.class_standing.value) 
-                                   if current_profile.class_standing is not None else "",
-                                   help="freshman, sophomore, junior, senior")
-    gpa = st.number_input("GPA", min_value=0.0, max_value=4.0, value=current_profile.gpa, help="0.0-4.0")
-    institution = st.text_input("Institution", value=current_profile.institution)
-    lives_in = st.text_input("Lives In", value=current_profile.lives_in.name
-                             if current_profile.lives_in is not None else "",
-                             help="City (or area within a city)")
-    attends_school_in = st.text_input("Attends School In", value=current_profile.attends_school_in.name
-                                      if current_profile.attends_school_in is not None else "",
-                                      help="City (or area within a city) of current school")
-    credits = st.text_input("Credits Per Term", value=current_profile.credits_per_term)
-    fields_of_study = st.text_input("Fields of Study", value=", ".join(current_profile.fields_of_study),
-                                    help="e.g., business, mechanical engineering")
-    
-    financial_need = st.checkbox("Has financial need?", current_profile.has_financial_need)
-    fafsa = st.checkbox("Completed FAFSA?", current_profile.completed_fafsa)
+def load_saved_profile():
+    """Fill the form with the selected profile's saved values and match on it."""
+    saved = saved_profiles[st.session_state.profile_name]
+    st.session_state.update(to_widget_values(saved))
+    st.session_state.applied_profile = saved
+    st.session_state.profile_error = None
+
+
+def apply_profile_edits():
+    saved = saved_profiles[st.session_state.profile_name]
+    try:
+        edited = from_widget_values(saved, {k: st.session_state[k] for k in WIDGET_KEYS})
+    except ValidationError as e:
+        st.session_state.profile_error = "; ".join(err["msg"] for err in e.errors())
+        return
+    st.session_state.applied_profile = edited
+    st.session_state.update(to_widget_values(edited))  # e.g. clears class standing for graduates
+    st.session_state.profile_error = None
+
+
+if "profile_name" not in st.session_state:
+    st.session_state.profile_name = profiles[0].name
+    load_saved_profile()
+
+st.sidebar.selectbox("Select Profile", list(saved_profiles), key="profile_name", on_change=load_saved_profile)
+
+NOT_SET = "Not set"
+FAFSA_LABELS = {None: "Not answered", True: "Yes", False: "No"}
+
+with st.sidebar.form("profile_form"):
+    st.selectbox("Education Level", list(EducationLevel), format_func=lambda v: v.value.capitalize(),
+                 key="p_education_level")
+    st.selectbox("Class Standing", [None, *ClassStanding],
+                 format_func=lambda v: NOT_SET if v is None else v.value.capitalize(),
+                 key="p_class_standing", help="Cleared automatically for graduate students.")
+    st.number_input("GPA", min_value=0.0, max_value=4.0, step=0.1, key="p_gpa", help="Unweighted, 0.0-4.0")
+    st.selectbox("Institution", [None, *institution_options(scholarships, profiles)],
+                 format_func=lambda v: "Not chosen yet" if v is None else v, key="p_institution",
+                 help="College attended or committed to. \"other\" = not on this list.")
+    location_choices = [None, *location_options()]
+    st.selectbox("Lives In", location_choices, format_func=lambda v: NOT_SET if v is None else v.name,
+                 key="p_lives_in", help="City (or area within a city)")
+    st.selectbox("Attends School In", location_choices, format_func=lambda v: NOT_SET if v is None else v.name,
+                 key="p_attends_school_in",
+                 help="Where the student's current school is (their high school, for seniors).")
+    st.number_input("Credits Per Term", min_value=0, step=1, key="p_credits_per_term",
+                    placeholder=NOT_SET, help="12 = full-time")
+    st.multiselect("Fields of Study", field_options(scholarships, profiles), key="p_fields_of_study",
+                   placeholder=NOT_SET, help="\"other\" = not on this list.")
+    st.checkbox("Has financial need?", key="p_has_financial_need")
+    st.selectbox("Completed FAFSA?", list(FAFSA_LABELS), format_func=FAFSA_LABELS.get, key="p_completed_fafsa")
+
+    st.form_submit_button("Apply changes", type="primary", on_click=apply_profile_edits)
+
+if st.session_state.profile_error:
+    st.sidebar.error(f"Profile not applied: {st.session_state.profile_error}")
+
+current_profile = st.session_state.applied_profile
+edited = current_profile != saved_profiles[st.session_state.profile_name]
+if edited:
+    st.sidebar.caption("Showing matches for your edited profile. Edits stay in this browser session.")
+st.sidebar.button("Reset to saved profile", on_click=load_saved_profile, disabled=not edited)
 
 
 # ===== Main Page =====
-scholarships = get_scholarships(SCHOLARSHIPS_FILE.stat().st_mtime_ns)
 matches = find_matches(current_profile, scholarships)
 
 st.title(":color[:material/school:]{foreground='#D0BCA5'} Unclaimed")
