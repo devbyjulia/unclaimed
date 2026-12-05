@@ -1,5 +1,6 @@
 [
   {
+    "id": "88324d5b-75e1-42bf-8224-e72e72d09f45",
     "name": "Presidential Honors College Scholarship",
     "provider": "Palm Beach State College Honors College",
     "location": [{"scope": "county", "name": "Palm Beach County"}],
@@ -39,6 +40,7 @@
     "last_verified": "2026-12-05"
   },
   {
+    "id": "d9145599-e45d-4f23-af1e-c56cfe1dada9",
     "name": "Lynn University Grant",
     "provider": "Lynn University",
     "location": [{"scope": "city", "name": "Boca Raton"}],
@@ -74,6 +76,7 @@
     "last_verified": "2026-12-05"
   },
   {
+    "id": "82697443-41d7-4b21-934f-35f5e0a1c474",
     "name": "Kevin and Michelle Clark Scholarship",
     "provider": "Florida Atlantic University Christine E. Lynn College of Nursing",
     "location": [{"scope": "city", "name": "Boca Raton"}],
@@ -108,6 +111,7 @@
     "last_verified": "2026-12-05"
   },
   {
+    "id": "a161e24c-f47d-44f3-af72-db10ea047e85",
     "name": "Student Success Grant",
     "provider": "South University",
     "location": [{"scope": "city", "name": "West Palm Beach"}],

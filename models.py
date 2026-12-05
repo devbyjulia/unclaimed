@@ -117,7 +117,9 @@ class Eligibility(BaseModel):
 
 
 class Scholarship(BaseModel):
-    id: UUID = Field(default_factory=uuid4)
+    # Permanent: written into the data file, never regenerated. Used as the
+    # app's card key, so it must be unique.
+    id: UUID
     name: NonEmptyStr
     provider: NonEmptyStr               # who offers it, e.g. "Rotary Club of Dayton"
     # Most specific place(s) the award is tied to; several tags = any of them.
