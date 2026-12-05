@@ -2,6 +2,7 @@
   {
     "name": "Presidential Honors College Scholarship",
     "provider": "Palm Beach State College Honors College",
+    "location": [{"scope": "county", "name": "Palm Beach County"}],
     "description": "Two-year award for graduating high school seniors entering the PBSC Honors College. Funds are available in fall, spring and summer.",
     "amount": 6000,
     "award_years": 2,
@@ -23,6 +24,8 @@
       "fields_of_study": [],
       "requires_financial_need": false,
       "requires_fafsa": false,
+      "requires_lives_in": false,
+      "requires_attends_school_in": false,
       "other_requirements": [
         "College-ready test scores.",
         "Participate in Honors College Gold Track.",
@@ -31,11 +34,14 @@
         "Cannot be combined with other Honors College scholarships."
       ]
     },
-    "tags": ["school-specific", "portal"]
+    "tags": ["school-specific", "portal"],
+    "verified_by": "Julia",
+    "last_verified": "2026-12-05"
   },
   {
     "name": "Lynn University Grant",
     "provider": "Lynn University",
+    "location": [{"scope": "city", "name": "Boca Raton"}],
     "description": "Need-based grant for full-time upper-class day undergraduates at Lynn University. Open to new and returning students.",
     "amount": 1000,
     "award_years": 1,
@@ -56,16 +62,21 @@
       "fields_of_study": [],
       "requires_financial_need": true,
       "requires_fafsa": true,
+      "requires_lives_in": false,
+      "requires_attends_school_in": false,
       "other_requirements": [
         "Day undergraduate division only.",
         "Not available to international students."
       ]
     },
-    "tags": ["school-specific"]
+    "tags": ["school-specific"],
+    "verified_by": "Julia",
+    "last_verified": "2026-12-05"
   },
   {
     "name": "Kevin and Michelle Clark Scholarship",
     "provider": "Florida Atlantic University Christine E. Lynn College of Nursing",
+    "location": [{"scope": "city", "name": "Boca Raton"}],
     "description": "Fulltime FAU Nursing student in good academic standing pursuing a nursing degree. Must be 1st generation college student in their freshman year of college.",
     "amount": null,
     "award_years": 1,
@@ -84,17 +95,22 @@
       "fields_of_study": ["nursing"],
       "requires_financial_need": false,
       "requires_fafsa": false,
+      "requires_lives_in": false,
+      "requires_attends_school_in": false,
       "other_requirements": [
         "Resident of the U.S.",
         "Good academic standing.",
         "First-generation college student."
       ]
     },
-    "tags": ["school-specific", "first-generation", "amount varies", "portal"]
+    "tags": ["school-specific", "first-generation", "amount varies", "portal"],
+    "verified_by": "Julia",
+    "last_verified": "2026-12-05"
   },
   {
     "name": "Student Success Grant",
     "provider": "South University",
+    "location": [{"scope": "city", "name": "West Palm Beach"}],
     "description": "For students returning to South University to finish a degree they didn't complete. Up to $3,375 for full-time students; capped at $1,625 part-time (undergraduate 6-11 credits, graduate 4-7 credits).",
     "amount": 1625,
     "award_years": 1,
@@ -113,6 +129,8 @@
       "fields_of_study": [],
       "requires_financial_need": false,
       "requires_fafsa": false,
+      "requires_lives_in": false,
+      "requires_attends_school_in": false,
       "other_requirements": [
         "Returning South University student who previously did not complete their degree program.",
         "Must begin classes between August 13, 2024 and December 31, 2027.",
@@ -121,6 +139,8 @@
         "See the Student Success Grant Memorandum of Understanding for full conditions."
       ]
     },
-    "tags": ["school-specific", "amount varies", "niche"]
+    "tags": ["school-specific", "amount varies", "niche"],
+    "verified_by": "Julia",
+    "last_verified": "2026-12-05"
   }
 ]

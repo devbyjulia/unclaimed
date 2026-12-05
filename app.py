@@ -37,6 +37,12 @@ with st.sidebar.container(border=True):
                                    help="freshman, sophomore, junior, senior")
     gpa = st.number_input("GPA", min_value=0.0, max_value=4.0, value=current_profile.gpa, help="0.0-4.0")
     institution = st.text_input("Institution", value=current_profile.institution)
+    lives_in = st.text_input("Lives In", value=current_profile.lives_in.name
+                             if current_profile.lives_in is not None else "",
+                             help="City (or area within a city)")
+    attends_school_in = st.text_input("Attends School In", value=current_profile.attends_school_in.name
+                                      if current_profile.attends_school_in is not None else "",
+                                      help="City (or area within a city) of current school")
     credits = st.text_input("Credits Per Term", value=current_profile.credits_per_term)
     fields_of_study = st.text_input("Fields of Study", value=", ".join(current_profile.fields_of_study),
                                     help="e.g., business, mechanical engineering")
@@ -93,7 +99,6 @@ else:
 
 
 st.header(":color[:material/incomplete_circle:]{foreground='#BB896D'} Partial Matches")
-# st.header(":material/incomplete_circle: Partial Matches")
 st.caption("You miss some requirements for these awards.")
 if not prompts:
     st.write("No partial matches.")

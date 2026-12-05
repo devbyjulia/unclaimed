@@ -97,7 +97,13 @@ Rules:
 - **Text comparisons ignore capitalization but not spelling.** School names in
   scholarships must match the names used in profiles exactly.
 
-Results are ranked: full matches before partial, then by closest deadline,
+- **Location excludes only when it's a requirement.** A scholarship can require
+  the student to live in, or attend school in, one of its locations. Otherwise
+  its location only affects ranking. Place names must be listed in
+  [places.py](places.py) (area → city → county → region → state).
+
+Results are ranked: full matches before partial, then most local first (the
+narrowest level the scholarship and the student's home or school share), then by closest deadline,
 then scholarships with no deadline listed. Ties are broken by total award value.
 Scholarships whose deadline has passed are dropped.
 

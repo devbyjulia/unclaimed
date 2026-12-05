@@ -7,6 +7,14 @@
     "state": "FL",
     "gpa": 3.7,
     "institution": "Palm Beach State College",
+    "lives_in": {
+      "scope": "city",
+      "name": "Lake Worth Beach"
+    },
+    "attends_school_in": {
+      "scope": "city",
+      "name": "Lake Worth Beach"
+    },
     "credits_per_term": 12,
     "fields_of_study": [
       "computer science"
@@ -22,6 +30,11 @@
     "state": "FL",
     "gpa": 3.6,
     "institution": null,
+    "lives_in": {
+      "scope": "city",
+      "name": "Jupiter"
+    },
+    "attends_school_in": null,
     "credits_per_term": null,
     "fields_of_study": [],
     "has_financial_need": false,
@@ -35,6 +48,14 @@
     "state": "FL",
     "gpa": 3.4,
     "institution": "Palm Beach State College",
+    "lives_in": {
+      "scope": "city",
+      "name": "Greenacres"
+    },
+    "attends_school_in": {
+      "scope": "city",
+      "name": "Greenacres"
+    },
     "credits_per_term": 12,
     "fields_of_study": [
       "business"
@@ -50,6 +71,14 @@
     "state": "FL",
     "gpa": 3.8,
     "institution": "Palm Beach State College",
+    "lives_in": {
+      "scope": "city",
+      "name": "Palm Beach Gardens"
+    },
+    "attends_school_in": {
+      "scope": "city",
+      "name": "Palm Beach Gardens"
+    },
     "credits_per_term": 9,
     "fields_of_study": [
       "accounting"
@@ -65,6 +94,14 @@
     "state": "FL",
     "gpa": 3.2,
     "institution": "Florida Atlantic University",
+    "lives_in": {
+      "scope": "city",
+      "name": "Boca Raton"
+    },
+    "attends_school_in": {
+      "scope": "city",
+      "name": "Boca Raton"
+    },
     "credits_per_term": 15,
     "fields_of_study": [
       "nursing"
@@ -80,6 +117,14 @@
     "state": "FL",
     "gpa": 3.9,
     "institution": "South University",
+    "lives_in": {
+      "scope": "city",
+      "name": "Wellington"
+    },
+    "attends_school_in": {
+      "scope": "city",
+      "name": "West Palm Beach"
+    },
     "credits_per_term": 9,
     "fields_of_study": [
       "business administration"
@@ -95,6 +140,14 @@
     "state": "FL",
     "gpa": 3.5,
     "institution": "Lynn University",
+    "lives_in": {
+      "scope": "city",
+      "name": "Delray Beach"
+    },
+    "attends_school_in": {
+      "scope": "city",
+      "name": "Boca Raton"
+    },
     "credits_per_term": 12,
     "fields_of_study": [
       "education"

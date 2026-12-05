@@ -9,8 +9,15 @@ Each scholarship gets one of three statuses:
 The matcher keeps no state. When a student fills in a missing field, call
 ``find_matches`` again: a PARTIAL becomes FULL or drops out on its own.
 
-Ranking: FULL before PARTIAL. Within each group, confirmed future deadlines
-come first (soonest first), then scholarships with no deadline listed.
+Location: a scholarship can require the student to live in, or attend school
+in, one of its location tags. Outside every tag excludes; unknown (or known
+only more broadly than the tag) is partial. Without those requirements,
+location only affects ranking.
+
+Ranking: FULL before PARTIAL. Within each group, the most local come first:
+the narrowest level the scholarship's location and the student's home or
+school share (area, then city, county, region, state; nothing shared last).
+Within each locality, confirmed future deadlines come first (soonest first), then scholarships with no deadline listed.
 Ties, and the whole undated group, are broken by total value, largest first.
 Scholarships whose deadline has passed are dropped.
 
@@ -24,7 +31,9 @@ from dataclasses import dataclass, field
 from datetime import date
 from enum import Enum
 
-from models import Scholarship, StudentProfile
+from models import Location, LocationScope, Scholarship, StudentProfile
+
+_SCOPES = list(LocationScope)  # narrowest first
 
 
 class MatchStatus(str, Enum):
@@ -38,6 +47,36 @@ class Match:
     status: MatchStatus
     satisfied: list[str] = field(default_factory=list)
     missing: list[str] = field(default_factory=list)
+    # Narrowest level the scholarship and student share (city = same city).
+    # None = no location to compare on either side.
+    locality: LocationScope | None = None
+
+
+class _Fit(Enum):
+    INSIDE = "inside"
+    TOO_BROAD = "too broad"  # student's place contains a tag, e.g. city vs. area tag
+    OUTSIDE = "outside"
+
+
+def _fit(place: Location, tags: list[Location]) -> _Fit:
+    """Where a student's place falls relative to a scholarship's location tags."""
+    chain = set(place.chain())
+    if any(t in chain for t in tags):
+        return _Fit.INSIDE
+    if any(place in t.chain() for t in tags):
+        return _Fit.TOO_BROAD
+    return _Fit.OUTSIDE
+
+
+def locality(student: StudentProfile, s: Scholarship) -> LocationScope | None:
+    """Narrowest level shared by any location tag and the student's home or school."""
+    chains = [set(p.chain()) for p in (student.lives_in, student.attends_school_in) if p]
+    best: LocationScope | None = None
+    for tag in s.location:
+        shared = next((p for p in tag.chain() if any(p in c for c in chains)), None)
+        if shared and (best is None or _SCOPES.index(shared.scope) < _SCOPES.index(best)):
+            best = shared.scope
+    return best
 
 
 def _norm(values: list[str]) -> set[str]:
@@ -104,6 +143,21 @@ def check(student: StudentProfile, s: Scholarship) -> Match | None:
         else:
             satisfied.append("Field(s) of study")
 
+    # Location gates. Unknown, or known only more broadly than the
+    # scholarship's tag (a city for an area award), means partial.
+    for required, place, label in (
+        (e.requires_lives_in, student.lives_in, "Lives in"),
+        (e.requires_attends_school_in, student.attends_school_in, "Attends school in"),
+    ):
+        if not required:
+            continue
+        fit = _fit(place, s.location) if place else _Fit.TOO_BROAD
+        if fit is _Fit.OUTSIDE:
+            return None
+        elif fit is _Fit.TOO_BROAD:
+            missing.append(label)
+        else:
+            satisfied.append(label)
 
     # FAFSA never excludes: a student who hasn't filed can still file.
     # Unanswered (None) or not yet filed (False) both leave it PARTIAL.
@@ -113,7 +167,7 @@ def check(student: StudentProfile, s: Scholarship) -> Match | None:
         satisfied.append("Completed FAFSA")
 
     status = MatchStatus.PARTIAL if missing else MatchStatus.FULL
-    return Match(s, status, satisfied, missing)
+    return Match(s, status, satisfied, missing, locality(student, s))
 
 
 def is_open(s: Scholarship, today: date) -> bool:
@@ -125,11 +179,13 @@ def total_value(s: Scholarship) -> int:
     return (s.amount or 0) * s.award_years
 
 
-def sort_key(m: Match) -> tuple[bool, bool, date, int]:
+def sort_key(m: Match) -> tuple[bool, int, bool, date, int]:
     s = m.scholarship
     # False sorts before True: FULL before PARTIAL, dated before undated.
+    # Locality: narrowest shared level first; no shared location last.
     return (
         m.status is MatchStatus.PARTIAL,
+        _SCOPES.index(m.locality) if m.locality else len(_SCOPES),
         s.deadline is None,
         s.deadline or date.max,
         -total_value(s),
