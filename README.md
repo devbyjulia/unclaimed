@@ -82,6 +82,55 @@ browser.
 
 Scholarships are cached, so the data file is reloaded only when it changes.
 
+## ✍️ Drafting Scholarships with Copilot
+
+The standalone admin script drafts scholarship entries for manual review. It
+does not modify the application or add drafts to `scholarships.json`.
+
+The GitHub Copilot Python SDK requires Python 3.11 or newer. Install its
+dependencies in a Python 3.11+ environment. If your app environment uses
+Python 3.10, create a separate 3.11+ environment for this script.
+
+```
+python -m pip install -r requirements-drafts.txt
+```
+
+The script uses the Copilot SDK's `empty` mode, which requires an explicit,
+writable storage directory and does not fall back to `~/.copilot`. Choose a
+stable location outside the repository. Pass it to the runtime connection
+when creating the client in `draft_scholarship.py`:
+
+```
+from copilot import CopilotClient, RuntimeConnection
+
+base_directory = Path.home() / ".unclaimed" / "copilot"
+runtime = RuntimeConnection.for_default(base_directory=str(base_directory))
+async with CopilotClient(mode="empty", runtime=runtime) as client:
+    ...
+```
+
+Use a separate directory for each tenant if running the script for multiple
+tenants.
+
+Run the script from the project root:
+
+```
+python draft_scholarship.py
+```
+
+Enter an optional official source URL, paste the scholarship information, and
+type `END` on its own line. The URL is saved as a citation but is never fetched.
+Copilot receives the submitted text and URL plus the fixed scholarship schema
+and drafting instructions; it has no workspace tools or configuration
+discovery, and no scholarship or profile data is sent. On success, the script
+validates the scholarship and appends it with source text, review notes, and
+`pending_review` status to [data/scholarship_drafts.json](data/scholarship_drafts.json).
+Review every field against the official source before manually adding an
+approved entry to [data/scholarships.json](data/scholarships.json).
+
+Copilot may need to download its runtime the first time the script runs and
+requires an authenticated Copilot CLI setup.
+
 
 ## 🖥️ Running the Matcher
 
