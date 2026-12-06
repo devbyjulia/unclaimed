@@ -126,9 +126,7 @@
       "name": "West Palm Beach"
     },
     "credits_per_term": 9,
-    "fields_of_study": [
-      "business administration"
-    ],
+    "fields_of_study": [],
     "has_financial_need": false,
     "completed_fafsa": false
   },

@@ -119,7 +119,7 @@
     "amount": 1625,
     "award_years": 1,
     "covers": ["balance owed to the university"],
-    "deadline": "2027-12-31",
+    "deadline": null,
     "url": "https://www.southuniversity.edu/paying-for-college/grants",
     "renewable": false,
     "renewal_requirements": [],
@@ -146,5 +146,89 @@
     "tags": ["school-specific", "amount varies", "niche"],
     "verified_by": "Julia",
     "last_verified": "2026-12-05"
-  }
+  },
+    {
+    "id": "79be77cd-b635-408a-b01f-53d824326eb7",
+    "name": "Lynn Athletic Scholarship",
+    "provider": "Lynn University",
+    "location": [{"scope": "city", "name": "Boca Raton"}],
+    "description": "Candidates must be current full-time student athletes who exemplify good academic and social standing. In order to maintain this award, athletes will need to maintain a 2.0 GPA. This award ranges from $500 to full tuition, room and board.",
+    "amount": null,
+    "award_years": 1,
+    "covers": ["full tuition", "room and board"],
+    "deadline": null,
+    "url": "https://www.lynn.edu/admission/tuition-aid/financial-aid/athletic-scholarship",
+    "renewable": true,
+    "renewal_requirements": ["Athletes must maintain a 2.0 GPA."],
+    "eligibility": {
+      "education_levels": ["undergraduate", "graduate"],
+      "class_standing": [],
+      "states": ["FL"],
+      "institutions": ["Lynn University"],
+      "min_gpa": 2.0,
+      "min_credits": 9,
+      "fields_of_study": ["aeronautics", "business", "arts and sciences", "communication", "education", "music"],
+      "requires_financial_need": false,
+      "requires_fafsa": false,
+      "requires_lives_in": false,
+      "requires_attends_school_in": false,
+      "other_requirements": [
+        "Undergraduate students must be registered for 12 credits."
+      ]
+    },
+    "tags": ["school-specific", "amount varies"],
+    "verified_by": "Julia",
+    "last_verified": "2026-12-06"
+  },
+  {
+      "id": "ff359f14-503b-454f-99f6-65115f1d21d6",
+      "name": "St. Thomas MSN Transfer Grant",
+      "provider": "South University",
+      "location": [{"scope": "city", "name": "West Palm Beach"}],
+      "description": "A transfer grant for eligible St. Thomas University students in affected Master of Science in Nursing programs. The grant adjusts the tuition cost per credit to $561 for students transferring into an eligible South University MSN program, including programs at the West Palm Beach campus or online. It is applied only to tuition for completing an MSN program and cannot be redeemed for cash or combined with other institutional grants or awards.",
+      "amount": null,
+      "award_years": 1,
+      "covers": [
+        "tuition"
+      ],
+      "deadline": null,
+      "url": "https://www.southuniversity.edu/paying-for-college/grants#high-school-grants",
+      "renewable": false,
+      "renewal_requirements": [
+        "Continuous enrollment.",
+        "Maintain a Cumulative Grade Point Average (CGPA) of 3.0 or higher each term.",
+        "Maintain Satisfactory Academic Progress.",
+        "Meet the program progression requirements."
+      ],
+      "eligibility": {
+        "education_levels": [
+          "graduate"
+        ],
+        "class_standing": [],
+        "states": [],
+        "institutions": [
+          "St. Thomas University",
+          "South University"
+        ],
+        "min_gpa": null,
+        "min_credits": null,
+        "fields_of_study": [
+          "nursing"
+        ],
+        "requires_financial_need": false,
+        "requires_fafsa": false,
+        "requires_lives_in": false,
+        "requires_attends_school_in": false,
+        "other_requirements": [
+          "Must previously attend St. Thomas University or be a St. Thomas University student who is not eligible to return to complete an MSN program.",
+          "Must have an enrollment history with a last date of attendance on or after July 1, 2025.",
+          "Must be newly enrolled in and attending South University classes on or before December 31, 2026.",
+          "Must apply to and be accepted into an eligible South University MSN program.",
+          "Award must be applied to tuition and may not be redeemed for cash or combined with other institutional grants or awards."
+        ]
+      },
+      "tags": ["school-specific", "niche"],
+      "verified_by": "Julia",
+      "last_verified": "2026-12-06"
+    }
 ]

@@ -11,40 +11,12 @@ from profile_editor import (
 )
 
 
-def styled_container(scholarship_id):
-    return st.container(border=True, key=f"card_{scholarship_id}")
-
-
-# cache_resource, not cache_data: cache_data returns a copy on every rerun,
-# which is slower than reloading the file. Nothing modifies this list.
-@st.cache_resource(max_entries=1, show_spinner="Loading scholarships...")
-def get_scholarships(file_version: int) -> list[Scholarship]:
-    # file_version is only the cache key: a new value means the file changed.
-    return load_scholarships()
-
-
-st.markdown(
-    '<link href="https://googleapis.com" rel="stylesheet">',
-    unsafe_allow_html=True,
-)
-
-
+# ==== Styles ====
 with open(".streamlit/style.css") as f:
     st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
 
 
-scholarships = get_scholarships(SCHOLARSHIPS_FILE.stat().st_mtime_ns)
-
-
-# ===== Sidebar =====
-# Edits apply only when "Apply changes" is pressed, and live only in this
-# browser session (st.session_state); profiles.json is never written.
-sidebar_header = st.sidebar.header(":color[:material/person:]{foreground='#BB896D'} Demo Profiles")
-
-profiles = load_profiles()
-saved_profiles = {p.name: p for p in profiles}
-
-
+# ==== Sidebar functions ====
 def load_saved_profile():
     """Fill the form with the selected profile's saved values and match on it."""
     saved = saved_profiles[st.session_state.profile_name]
@@ -64,6 +36,44 @@ def apply_profile_edits():
     st.session_state.update(to_widget_values(edited))  # e.g. clears class standing for graduates
     st.session_state.profile_error = None
 
+
+# ==== Main page functions ====
+def clear_filters():
+    st.session_state.update(FILTER_DEFAULTS)
+
+
+def styled_container(scholarship_id):
+    return st.container(border=True, key=f"card_{scholarship_id}")
+
+
+def plural(n: int, word: str) -> str:
+    return f"{n} {word}" if n == 1 else f"{n} {word}es"  # match -> matches
+
+
+def show_empty(total: int, label: str, section: str):
+    """Explain an empty section: nothing matched, or the filters hid it all."""
+    if total == 0:
+        st.write(f"No {label} found.")
+    else:
+        st.write(f"No {label} with these filters ({total} hidden).")
+        st.button("Clear filters", on_click=clear_filters, key=f"clear_{section}")
+
+# ==== General functions ====
+@st.cache_resource(max_entries=1, show_spinner="Loading scholarships...")
+def get_scholarships(file_version: int) -> list[Scholarship]:
+    # file_version is only the cache key: a new value means the file changed.
+    return load_scholarships()
+
+
+scholarships = get_scholarships(SCHOLARSHIPS_FILE.stat().st_mtime_ns)
+
+# ===== Sidebar =====
+# Edits apply only when "Apply changes" is pressed, and live only in this
+# browser session (st.session_state); profiles.json is never written.
+sidebar_header = st.sidebar.header(":color[:material/person:]{foreground='#BB896D'} Demo Profiles")
+
+profiles = load_profiles()
+saved_profiles = {p.name: p for p in profiles}
 
 if "profile_name" not in st.session_state:
     st.session_state.profile_name = profiles[0].name
@@ -134,11 +144,6 @@ FILTER_DEFAULTS = {
 for k, v in FILTER_DEFAULTS.items():
     st.session_state.setdefault(k, v)
 
-
-def clear_filters():
-    st.session_state.update(FILTER_DEFAULTS)
-
-
 with st.expander(":material/filter_list: Filters"):
     loc_col, due_col, amt_col = st.columns(3)
     with loc_col:
@@ -172,20 +177,6 @@ all_full = [m for m in matches if m.status.value == "full"]
 all_partial = [m for m in matches if m.status.value == "partial"]
 full_matches = [m for m in shown if m.status.value == "full"]
 partial_matches = [m for m in shown if m.status.value == "partial"]
-
-
-def plural(n: int, word: str) -> str:
-    return f"{n} {word}" if n == 1 else f"{n} {word}es"  # match -> matches
-
-
-def show_empty(total: int, label: str, section: str):
-    """Explain an empty section: nothing matched, or the filters hid it all."""
-    if total == 0:
-        st.write(f"No {label} found.")
-    else:
-        st.write(f"No {label} with these filters ({total} hidden).")
-        st.button("Clear filters", on_click=clear_filters, key=f"clear_{section}")
-
 
 if filters.max_locality and current_profile.lives_in is None and current_profile.attends_school_in is None:
     st.info("Add where you live or go to school to filter by location.")

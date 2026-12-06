@@ -92,22 +92,22 @@ def check(student: StudentProfile, s: Scholarship) -> Match | None:
     # Required profile fields: always known, so these either pass or exclude.
     if e.education_levels and student.education_level not in e.education_levels:
         return None
-    else:
+    elif e.education_levels and student.education_level in e.education_levels:
         satisfied.append("Education level")
     
     if e.states and student.state.strip().lower() not in _norm(e.states):
         return None
-    else:
+    elif e.states and student.state.strip().lower() in _norm(e.states):
         satisfied.append("State")
     
     if e.min_gpa is not None and student.gpa < e.min_gpa:
         return None
-    else:
+    elif e.min_gpa is not None and student.gpa >= e.min_gpa:
         satisfied.append("GPA")
     
     if e.requires_financial_need and not student.has_financial_need:
         return None
-    else:
+    elif e.requires_financial_need and student.has_financial_need:
         satisfied.append("Financial need")
 
     # Optional profile fields. Unknown means partial, not excluded.
@@ -116,7 +116,7 @@ def check(student: StudentProfile, s: Scholarship) -> Match | None:
             missing.append("Class standing")
         elif student.class_standing not in e.class_standing:
             return None
-        else:
+        elif student.class_standing is not None and student.class_standing in e.class_standing:
             satisfied.append("Class standing")
     
     if e.institutions:
@@ -124,7 +124,7 @@ def check(student: StudentProfile, s: Scholarship) -> Match | None:
             missing.append("Institution")
         elif student.institution.strip().lower() not in _norm(e.institutions):
             return None
-        else:
+        elif student.institution is not None and student.institution.strip().lower() in _norm(e.institutions):
             satisfied.append("Institution")
 
     if e.min_credits is not None:
@@ -132,7 +132,7 @@ def check(student: StudentProfile, s: Scholarship) -> Match | None:
             missing.append("Credits per term")
         elif student.credits_per_term < e.min_credits:
             return None
-        else:
+        elif student.credits_per_term is not None and student.credits_per_term >= e.min_credits:
             satisfied.append("Credits per term")
 
     if e.fields_of_study:
@@ -140,7 +140,7 @@ def check(student: StudentProfile, s: Scholarship) -> Match | None:
             missing.append("Field(s) of study")
         elif not _norm(e.fields_of_study) & _norm(student.fields_of_study):
             return None
-        else:
+        elif student.fields_of_study and _norm(e.fields_of_study) & _norm(student.fields_of_study):
             satisfied.append("Field(s) of study")
 
     # Location gates. Unknown, or known only more broadly than the
@@ -163,7 +163,7 @@ def check(student: StudentProfile, s: Scholarship) -> Match | None:
     # Unanswered (None) or not yet filed (False) both leave it PARTIAL.
     if e.requires_fafsa and student.completed_fafsa is not True:
         missing.append("Completed FAFSA")
-    else:
+    elif e.requires_fafsa and student.completed_fafsa is True:
         satisfied.append("Completed FAFSA")
 
     status = MatchStatus.PARTIAL if missing else MatchStatus.FULL
