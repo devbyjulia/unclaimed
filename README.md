@@ -15,7 +15,7 @@ This is an early prototype. It has:
 - **A matcher** that checks eligibility and ranks the most local results first ([matching.py](matching.py))
 - **A location hierarchy** for Palm Beach County: area → city → county → region → state ([places.py](places.py))
 - **A Streamlit web app** with editable demo profiles and result filters ([app.py](app.py))
-- **Demo data**: 4 real local scholarships and 7 fictional student profiles ([data/](data/))
+- **Demo data**: 6 real local scholarships and 7 fictional student profiles ([data/](data/))
 - **A command-line script** that prints matches for each profile ([run_matches.py](run_matches.py))
 
 There is no database or user accounts yet. The models assume clean, complete
@@ -237,7 +237,7 @@ the web app, edit any profile to explore other paths.
 | Andre Baptiste | Full match (Lynn University Grant) |
 
 ## 📝 To Do
-- [ ] Build web app in Streamlit (in progress)
+- [x] Build web app in Streamlit
 - [ ] Compile scholarship database (in progress)
 
 ## ⚠️ Known Limitations
