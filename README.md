@@ -43,6 +43,46 @@ python3 -m venv .venv
 ```
 
 
+## 🧪 Tests
+
+The tests use Python's built-in `unittest` framework. From the project root,
+run the complete suite with:
+
+```
+.venv\Scripts\python -m unittest discover -s tests -v
+```
+
+The draft-scholarship tests import the Copilot SDK. Install the optional
+dependencies before running those tests or the complete suite:
+
+```
+.venv\Scripts\python -m pip install -r requirements-drafts.txt
+```
+
+To run one test module at a time:
+
+| Test file | What it checks | Command (from the project root) |
+|---|---|---|
+| `tests/test_matching.py` | Reports no satisfied requirements for an unrestricted scholarship, and reports only the configured state requirement when it is satisfied. | `.venv\Scripts\python tests\test_matching.py` |
+| `tests/test_match_validation.py` | Checks the demo profiles against the expected outcomes, accounts for every profile-scholarship pair in one outcome category, tests GPA cutoffs, and verifies stable match ordering and expired-deadline handling. | `.venv\Scripts\python -m unittest discover -s tests -p test_match_validation.py -v` |
+| `tests/test_draft_scholarship.py` | Checks draft-response parsing and validation, generated identity and verification fields, saved review metadata, and preservation of an existing review status. | `.venv\Scripts\python tests\test_draft_scholarship.py` |
+
+The match-validation runner can also run individual report checks:
+
+```
+.venv\Scripts\python tests\run_match_validation.py V-01
+.venv\Scripts\python tests\run_match_validation.py V-02
+.venv\Scripts\python tests\run_match_validation.py V-07
+```
+
+`V-01` checks the demo answer key and GPA boundaries; `V-02` checks outcome
+category accounting; and `V-07` checks deadline, locality, status, and tie
+ordering. Test scripts that are run directly also work from the `tests`
+directory; use `..\.venv\Scripts\python` there. On macOS / Linux, use
+`.venv/bin/python` and forward slashes in script paths (or `../.venv/bin/python`
+from the `tests` directory).
+
+
 ## 🌐 Running the Web App
 
 From the project root:
